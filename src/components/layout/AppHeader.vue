@@ -9,6 +9,7 @@
         <input
           type="text"
           :placeholder="searchPlaceholder"
+          aria-label="Search products"
           class="search-input"
           v-model="searchQuery"
           @input="$emit('search', searchQuery)"

@@ -79,7 +79,7 @@ export const useAuthStore = defineStore('auth', () => {
     localStorage.removeItem('user')
 
     // Clear any Google Sign-In state
-    if (window.google) {
+    if (window.google?.accounts?.id) {
       window.google.accounts.id.disableAutoSelect()
     }
   }

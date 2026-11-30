@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '../stores/auth.js'
+import { useErrorStore } from '../stores/error.js'
 import HomeView from '../views/HomeView.vue'
 import IPhoneView from '../views/IPhoneView.vue'
 import IPadView from '../views/IPadView.vue'
@@ -218,12 +219,9 @@ router.beforeEach((to, from, next) => {
 // Router-level error handler
 router.onError((err) => {
   try {
-    // Lazy import to avoid circular/early pinia usage
-    const { useErrorStore } = require('../stores/error.js')
     const store = useErrorStore()
     store.capture(err, 'Router navigation error')
   } catch (e) {
-    // eslint-disable-next-line no-console
     console.error('Router onError failed', e)
   }
 })

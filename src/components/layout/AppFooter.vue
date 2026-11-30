@@ -16,7 +16,7 @@
         <div class="footer-section">
           <h3>Follow us</h3>
           <div class="social-links">
-            <a href="https://youtube.com/@applestore" class="social-link" target="_blank">
+            <a href="https://youtube.com/@applestore" class="social-link" target="_blank" rel="noopener noreferrer">
               <span class="social-icon youtube-icon">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
                   <path
@@ -26,7 +26,7 @@
               </span>
               <span>YouTube</span>
             </a>
-            <a href="https://facebook.com/applestore" class="social-link" target="_blank">
+            <a href="https://facebook.com/applestore" class="social-link" target="_blank" rel="noopener noreferrer">
               <span class="social-icon facebook-icon">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
                   <path
@@ -36,7 +36,7 @@
               </span>
               <span>Facebook</span>
             </a>
-            <a href="https://instagram.com/applestore" class="social-link" target="_blank">
+            <a href="https://instagram.com/applestore" class="social-link" target="_blank" rel="noopener noreferrer">
               <span class="social-icon instagram-icon">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
                   <path
@@ -46,7 +46,7 @@
               </span>
               <span>Instagram</span>
             </a>
-            <a href="https://t.me/applestore" class="social-link" target="_blank">
+            <a href="https://t.me/applestore" class="social-link" target="_blank" rel="noopener noreferrer">
               <span class="social-icon telegram-icon">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
                   <path
@@ -71,7 +71,7 @@
             </p>
             <p class="contact-item">
               <span class="contact-icon">💬</span>
-              <a href="https://wa.me/855966273314" target="_blank">WhatsApp: +855 966 273 314</a>
+              <a href="https://wa.me/855966273314" target="_blank" rel="noopener noreferrer">WhatsApp: +855 966 273 314</a>
             </p>
           </div>
         </div>

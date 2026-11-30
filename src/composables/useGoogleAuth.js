@@ -120,8 +120,10 @@ export function useGoogleAuth() {
     try {
       isSigningIn.value = true
 
-      // Decode the JWT token
-      const payload = JSON.parse(atob(response.credential.split('.')[1]))
+      // Decode the base64url JWT payload
+      const base64Url = response.credential.split('.')[1]
+      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/')
+      const payload = JSON.parse(atob(base64))
 
       const userData = {
         id: payload.sub,
@@ -225,7 +227,7 @@ export function useGoogleAuth() {
     return signInWithGoogle()
   } // Sign out
   const signOut = () => {
-    if (window.google) {
+    if (window.google?.accounts?.id) {
       window.google.accounts.id.disableAutoSelect()
     }
     authStore.logout()
