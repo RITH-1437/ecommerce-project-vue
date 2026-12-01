@@ -157,10 +157,10 @@
 
     <!-- Item Details Modal -->
     <div v-if="showModal" class="modal-overlay" @click="closeModal">
-      <div class="modal-content" @click.stop>
+      <div class="modal-content" role="dialog" aria-modal="true" :aria-label="selectedItem?.name || 'Item details'" @click.stop>
         <div class="modal-header">
           <h2>{{ selectedItem?.name }}</h2>
-          <button @click="closeModal" class="close-btn">×</button>
+          <button type="button" @click="closeModal" class="close-btn" aria-label="Close item details">×</button>
         </div>
         <div class="modal-body">
           <div class="modal-image">
@@ -882,11 +882,17 @@ export default {
   border: 2px solid #e5e5e7;
   border-radius: 8px;
   font-size: 14px;
-  outline: none;
   transition: border-color 0.3s ease;
 }
 
-.coupon-input:focus {
+.coupon-input:focus:not(:focus-visible) {
+  outline: none;
+  border-color: #0066cc;
+}
+
+.coupon-input:focus-visible {
+  outline: 3px solid #0071e3;
+  outline-offset: 2px;
   border-color: #0066cc;
 }
 

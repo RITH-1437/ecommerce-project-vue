@@ -1,10 +1,10 @@
 <template>
   <Transition name="modal">
     <div v-if="isOpen" class="modal-overlay" @click.self="closeModal">
-      <div class="modal-container">
+      <div class="modal-container" role="dialog" aria-modal="true" aria-label="User Details">
         <div class="modal-header">
           <h2 class="modal-title">User Details</h2>
-          <button @click="closeModal" class="close-btn">&times;</button>
+          <button type="button" @click="closeModal" class="close-btn" aria-label="Close modal">&times;</button>
         </div>
 
         <div class="modal-body">

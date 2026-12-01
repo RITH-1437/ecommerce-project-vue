@@ -1,10 +1,10 @@
 <template>
   <header class="app-header">
     <div class="container">
-      <div class="nav-brand" @click="goToHome">
-        <span class="brand-icon"><i class="fab fa-apple"></i></span>
+      <button type="button" class="nav-brand" @click="goToHome" :aria-label="`${logoText} home`">
+        <span class="brand-icon" aria-hidden="true"><i class="fab fa-apple"></i></span>
         <span class="brand-text">{{ logoText }}</span>
-      </div>
+      </button>
       <div v-if="showSearch" class="search-container">
         <input
           type="text"
@@ -14,9 +14,9 @@
           v-model="searchQuery"
           @input="$emit('search', searchQuery)"
         />
-        <span class="search-icon">🔍</span>
+        <span class="search-icon" aria-hidden="true">🔍</span>
       </div>
-      <nav class="nav-menu">
+      <nav class="nav-menu" aria-label="Primary navigation">
         <router-link to="/iphone" class="nav-link">iPhone</router-link>
         <router-link to="/ipad" class="nav-link">iPad</router-link>
         <router-link to="/macbook" class="nav-link">MacBook</router-link>
@@ -30,10 +30,16 @@
         >
       </nav>
       <div class="header-actions">
-        <div v-if="showCart" class="cart-icon" @click="goToCart">
-          <span class="icon">🛒</span>
-          <span v-if="cartStore.itemCount > 0" class="cart-count">{{ cartStore.itemCount }}</span>
-        </div>
+        <button
+          v-if="showCart"
+          type="button"
+          class="cart-icon"
+          @click="goToCart"
+          :aria-label="`Shopping cart (${cartStore.itemCount} items)`"
+        >
+          <span class="icon" aria-hidden="true">🛒</span>
+          <span v-if="cartStore.itemCount > 0" class="cart-count" aria-hidden="true">{{ cartStore.itemCount }}</span>
+        </button>
         <!-- Show auth buttons when not logged in -->
         <div v-if="showProfile && !isLoggedIn" class="auth-buttons">
           <router-link to="/auth" class="auth-btn login">Sign In</router-link>
@@ -43,19 +49,26 @@
         <div
           v-if="showProfile && isLoggedIn"
           class="profile-dropdown"
-          @click="toggleDropdown"
           ref="profileDropdown"
+          @keydown.escape="isDropdownOpen = false"
         >
-          <div class="profile-icon">
+          <button
+            type="button"
+            class="profile-icon"
+            @click="toggleDropdown"
+            :aria-expanded="isDropdownOpen"
+            aria-haspopup="menu"
+            aria-label="Account menu"
+          >
             <img
               v-if="authStore.user?.picture"
               :src="authStore.user.picture"
               :alt="userName"
               class="profile-image"
             />
-            <span v-else class="icon">{{ userAvatar }}</span>
-          </div>
-          <div class="dropdown-menu" :class="{ show: isDropdownOpen }">
+            <span v-else class="icon" aria-hidden="true">{{ userAvatar }}</span>
+          </button>
+          <div class="dropdown-menu" :class="{ show: isDropdownOpen }" role="menu">
             <div class="dropdown-header">
               <div class="user-avatar">
                 <img
@@ -64,39 +77,39 @@
                   :alt="userName"
                   class="avatar-image"
                 />
-                <span v-else class="avatar-text">{{ userAvatar }}</span>
+                <span v-else class="avatar-text" aria-hidden="true">{{ userAvatar }}</span>
               </div>
               <div class="user-info">
                 <div class="user-name">{{ userName }}</div>
                 <div class="user-email">{{ userEmail }}</div>
                 <div v-if="isGoogleUser" class="user-provider">
-                  <span class="provider-icon">🔗</span>
+                  <span class="provider-icon" aria-hidden="true">🔗</span>
                   <span>Google Account</span>
                 </div>
               </div>
             </div>
             <div class="dropdown-divider"></div>
-            <div v-if="userRole === 'admin'" class="dropdown-item" @click="goToDashboard">
-              <span class="item-icon">📊</span>
+            <button v-if="userRole === 'admin'" type="button" role="menuitem" class="dropdown-item" @click="goToDashboard">
+              <span class="item-icon" aria-hidden="true">📊</span>
               <span>Admin Dashboard</span>
-            </div>
-            <div class="dropdown-item" @click="viewProfile">
-              <span class="item-icon">👨‍💼</span>
+            </button>
+            <button type="button" role="menuitem" class="dropdown-item" @click="viewProfile">
+              <span class="item-icon" aria-hidden="true">👨‍💼</span>
               <span>My Profile</span>
-            </div>
-            <div class="dropdown-item" @click="viewOrders">
-              <span class="item-icon">📦</span>
+            </button>
+            <button type="button" role="menuitem" class="dropdown-item" @click="viewOrders">
+              <span class="item-icon" aria-hidden="true">📦</span>
               <span>My Orders</span>
-            </div>
-            <div class="dropdown-item" @click="viewSettings">
-              <span class="item-icon">⚙️</span>
+            </button>
+            <button type="button" role="menuitem" class="dropdown-item" @click="viewSettings">
+              <span class="item-icon" aria-hidden="true">⚙️</span>
               <span>Settings</span>
-            </div>
+            </button>
             <div class="dropdown-divider"></div>
-            <div class="dropdown-item logout" @click="logout">
-              <span class="item-icon">🚪</span>
+            <button type="button" role="menuitem" class="dropdown-item logout" @click="logout">
+              <span class="item-icon" aria-hidden="true">🚪</span>
               <span>Logout</span>
-            </div>
+            </button>
           </div>
         </div>
       </div>
@@ -330,6 +343,10 @@ export default {
   display: flex;
   align-items: center;
   gap: 8px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-family: inherit;
   font-size: 22px;
   font-weight: 700;
   color: #1d1d1f;
@@ -376,10 +393,17 @@ export default {
   transition: all 0.3s ease;
 }
 
-.search-input:focus {
+.search-input:focus:not(:focus-visible) {
   border-color: #0071e3;
   background: white;
   box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.1);
+}
+
+.search-input:focus-visible {
+  outline: 3px solid #0071e3;
+  outline-offset: 2px;
+  border-color: #0071e3;
+  background: white;
 }
 
 .search-icon {
@@ -436,8 +460,10 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  padding: 0;
   border-radius: 50%;
   background: #f5f5f7;
   cursor: pointer;
@@ -562,8 +588,10 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  padding: 0;
   border-radius: 50%;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   cursor: pointer;
@@ -672,6 +700,11 @@ export default {
 }
 
 .dropdown-item {
+  width: 100%;
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-family: inherit;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -701,22 +734,51 @@ export default {
 }
 
 @media (max-width: 768px) {
+  /* Compact two-row header: brand + actions, then search and a scrollable nav */
   .container {
-    flex-direction: column;
+    flex-wrap: wrap;
     height: auto;
-    padding: 16px 20px;
-    gap: 16px;
+    padding: 12px 16px;
+    gap: 12px;
+  }
+
+  .nav-brand {
+    order: 1;
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 20px;
+  }
+
+  .header-actions {
+    order: 2;
   }
 
   .search-container {
+    order: 3;
+    flex: 1 1 100%;
     margin: 0;
-    max-width: 100%;
+    max-width: none;
   }
 
   .nav-menu {
+    order: 4;
+    flex: 1 1 100%;
     gap: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-menu::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-link {
+    white-space: nowrap;
   }
 
   .auth-buttons {
@@ -727,6 +789,20 @@ export default {
     padding: 8px 16px;
     font-size: 13px;
   }
+
+  .dropdown-menu {
+    right: -4px;
+    width: min(280px, calc(100vw - 32px));
+  }
+}
+
+/* Keyboard affordances for header controls */
+.nav-brand:focus-visible,
+.cart-icon:focus-visible,
+.profile-icon:focus-visible,
+.dropdown-item:focus-visible {
+  outline: 3px solid #0071e3;
+  outline-offset: 3px;
 }
 
 /* Dashboard Navigation Styling */

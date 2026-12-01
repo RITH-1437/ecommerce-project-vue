@@ -60,9 +60,11 @@
           </div>
           <div class="slider-container">
             <button
+              type="button"
               class="slider-btn prev-btn"
               @click="previousSlide"
               :disabled="currentSlide === 0"
+              aria-label="Previous popular products"
             >
               ‹
             </button>
@@ -101,9 +103,11 @@
               </div>
             </div>
             <button
+              type="button"
               class="slider-btn next-btn"
               @click="nextSlide"
               :disabled="currentSlide >= popularProducts.length - 3"
+              aria-label="Next popular products"
             >
               ›
             </button>
@@ -112,9 +116,12 @@
             <button
               v-for="(dot, index) in Math.ceil(popularProducts.length / 3)"
               :key="index"
+              type="button"
               class="dot"
               :class="{ active: Math.floor(currentSlide) === index }"
               @click="goToSlide(index)"
+              :aria-label="`Go to product slide ${index + 1}`"
+              :aria-pressed="Math.floor(currentSlide) === index"
             ></button>
           </div>
         </section>
@@ -241,9 +248,12 @@
             <button
               v-for="(testimonial, index) in testimonials"
               :key="index"
+              type="button"
               @click="currentTestimonial = index"
               :class="{ active: currentTestimonial === index }"
               class="carousel-dot"
+              :aria-label="`Show testimonial ${index + 1}`"
+              :aria-pressed="currentTestimonial === index"
             ></button>
           </div>
         </section>
@@ -258,13 +268,14 @@
                 <input
                   type="email"
                   placeholder="Enter your email"
+                  aria-label="Email address for newsletter"
                   v-model="newsletterEmail"
                   class="newsletter-input"
                 />
-                <button @click="subscribeNewsletter" class="newsletter-btn">Subscribe</button>
+                <button type="button" @click="subscribeNewsletter" class="newsletter-btn">Subscribe</button>
               </div>
             </div>
-            <div class="newsletter-visual">
+            <div class="newsletter-visual" aria-hidden="true">
               <div class="notification-icon">🔔</div>
             </div>
           </div>
@@ -277,10 +288,10 @@
 
     <!-- Product Details Modal -->
     <div v-if="showModal" class="modal-overlay" @click="closeModal">
-      <div class="modal-content" @click.stop>
+      <div class="modal-content" role="dialog" aria-modal="true" :aria-label="selectedProduct?.name || 'Product details'" @click.stop>
         <div class="modal-header">
           <h2>{{ selectedProduct?.name }}</h2>
-          <button @click="closeModal" class="close-btn">×</button>
+          <button type="button" @click="closeModal" class="close-btn" aria-label="Close product details">×</button>
         </div>
         <div class="modal-body">
           <div class="modal-image">
@@ -1337,7 +1348,15 @@ export default {
   border: none;
   border-radius: 25px;
   font-size: 1rem;
+}
+
+.newsletter-input:focus:not(:focus-visible) {
   outline: none;
+}
+
+.newsletter-input:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
 }
 
 .newsletter-btn {
@@ -1670,8 +1689,8 @@ export default {
   }
 
   .slider-btn {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     font-size: 1.2rem;
   }
 
@@ -1735,9 +1754,9 @@ export default {
   }
 
   .slider-btn {
-    width: 35px;
-    height: 35px;
-    font-size: 1rem;
+    width: 44px;
+    height: 44px;
+    font-size: 1.1rem;
   }
 
   .modal-content {

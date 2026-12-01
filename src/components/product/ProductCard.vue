@@ -286,6 +286,20 @@ export default {
   box-shadow: 0 8px 25px rgba(0, 113, 227, 0.4);
 }
 
+.buy-button:focus-visible {
+  outline: 3px solid #0071e3;
+  outline-offset: 3px;
+}
+
+.buy-button:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 4px 12px rgba(0, 113, 227, 0.3);
+}
+
+.product-card:focus-within::after {
+  opacity: 1;
+}
+
 .arrow {
   transition: transform 0.3s ease;
 }

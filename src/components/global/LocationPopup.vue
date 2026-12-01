@@ -4,15 +4,15 @@
     <div class="location-popup" :class="{ 'popup-visible': showLocationPopup }">
       <div class="popup-content">
         <div class="popup-header">
-          <div class="location-icon">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+          <div class="location-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
               <path
                 d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
               />
             </svg>
           </div>
           <h4>Our Location</h4>
-          <button class="close-btn" @click="closeLocationPopup">×</button>
+          <button type="button" class="close-btn" @click="closeLocationPopup" aria-label="Close location popup">×</button>
         </div>
         <div class="popup-body">
           <p class="location-address">
@@ -23,9 +23,10 @@
             <a
               href="https://maps.google.com/?q=Russian+Conf+Norodom+Boulevard+Phnom+Penh+120404+Cambodia"
               target="_blank"
+              rel="noopener noreferrer"
               class="map-btn"
             >
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
                 <path
                   d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
                 />
@@ -39,11 +40,14 @@
 
     <!-- Location Toggle Button -->
     <button
+      type="button"
       class="location-toggle-btn"
       @click="toggleLocationPopup"
       :class="{ active: showLocationPopup }"
+      :aria-expanded="showLocationPopup"
+      aria-label="Toggle store location"
     >
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
         <path
           d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
         />
@@ -236,8 +240,8 @@ export default {
 
   .location-toggle-btn {
     left: 10px;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     font-size: 1rem;
   }
 

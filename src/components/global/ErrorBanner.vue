@@ -43,7 +43,13 @@ function dismiss() {
 .error-banner__text { font-weight: 700; letter-spacing: 0.2px; }
 .error-banner__close { appearance: none; border: none; border-radius: 8px; padding: 6px 10px; cursor: pointer; color: #ffffff; background: rgba(255, 255, 255, 0.2); transition: background 0.25s ease, transform 0.15s ease; }
 .error-banner__close:hover { background: rgba(255, 255, 255, 0.35); }
+.error-banner__close:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .error-banner__close:active { transform: scale(0.98); }
+
+@media (max-width: 480px) {
+  .error-banner { padding: 12px 14px; gap: 10px; border-radius: 10px; }
+  .error-banner__text { font-size: 14px; line-height: 1.4; }
+}
 .fade-slide-enter-active, .fade-slide-leave-active { transition: opacity 0.25s ease, transform 0.25s ease; }
 .fade-slide-enter-from, .fade-slide-leave-to { opacity: 0; transform: translateY(-6px); }
 </style>

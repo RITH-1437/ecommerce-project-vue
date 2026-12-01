@@ -1,5 +1,5 @@
 <template>
-  <div class="auth-page">
+  <main class="auth-page">
     <div class="auth-container">
       <div class="auth-header">
         <router-link to="/" class="back-link">
@@ -20,29 +20,33 @@
         </div>
 
         <!-- Error Display (only show if enabled or auth error) -->
-        <div v-if="authStore.error || (isGoogleEnabled && googleError)" class="error-message">
-          <span class="error-icon">⚠️</span>
+        <div v-if="authStore.error || (isGoogleEnabled && googleError)" class="error-message" role="alert">
+          <span class="error-icon" aria-hidden="true">⚠️</span>
           <span>{{ authStore.error || googleError }}</span>
-          <button @click="clearAllErrors" class="error-close">×</button>
+          <button type="button" @click="clearAllErrors" class="error-close" aria-label="Dismiss error">×</button>
         </div>
 
         <!-- Success Message -->
-        <div v-if="successMessage" class="success-message">
-          <span class="success-icon">✅</span>
+        <div v-if="successMessage" class="success-message" role="status">
+          <span class="success-icon" aria-hidden="true">✅</span>
           <span>{{ successMessage }}</span>
         </div>
 
         <div class="auth-tabs">
           <button
+            type="button"
             class="auth-tab"
             :class="{ active: authMode === 'login' }"
+            :aria-pressed="authMode === 'login'"
             @click="authMode = 'login'"
           >
             Sign In
           </button>
           <button
+            type="button"
             class="auth-tab"
             :class="{ active: authMode === 'register' }"
+            :aria-pressed="authMode === 'register'"
             @click="authMode = 'register'"
           >
             Create Account
@@ -286,7 +290,7 @@
         </form>
       </div>
     </div>
-  </div>
+  </main>
 </template>
 
 <script>
@@ -1032,11 +1036,18 @@ export default {
   background: white;
 }
 
-.form-group input:focus,
-.form-group select:focus {
+.form-group input:focus:not(:focus-visible),
+.form-group select:focus:not(:focus-visible) {
   outline: none;
   border-color: #0071e3;
   box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.1);
+}
+
+.form-group input:focus-visible,
+.form-group select:focus-visible {
+  outline: 3px solid #0071e3;
+  outline-offset: 2px;
+  border-color: #0071e3;
 }
 
 .role-select {

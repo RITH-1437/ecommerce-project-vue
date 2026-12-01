@@ -88,7 +88,8 @@
 .sidebar-nav {
   flex: 1;
   padding: 15px 0;
-  overflow-y: hidden !important;
+  /* Long menus must stay reachable instead of being clipped */
+  overflow-y: auto !important;
   overflow-x: hidden !important;
 }
 
@@ -296,6 +297,23 @@
   background: #0056cc;
 }
 
+.action-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Keyboard focus for admin controls */
+.nav-item:focus-visible,
+.quick-action-btn:focus-visible,
+.back-to-store-btn:focus-visible,
+.action-btn:focus-visible {
+  outline: 3px solid #34c759;
+  outline-offset: 2px;
+}
+
+.nav-item:focus-visible {
+  outline-offset: -3px;
+}
+
 /* Order Status Select */
 .status-select {
   padding: 6px 12px;
@@ -313,10 +331,15 @@
   border-color: #007aff;
 }
 
-.status-select:focus {
+.status-select:focus:not(:focus-visible) {
   outline: none;
   border-color: #007aff;
   box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+}
+
+.status-select:focus-visible {
+  outline: 3px solid #007aff;
+  outline-offset: 2px;
 }
 
 .status-select.status-pending {
@@ -398,7 +421,8 @@
 
   .sidebar-nav {
     display: flex;
-    overflow-x: auto;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
     padding: 10px 0;
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -459,9 +483,15 @@
   }
 
   .quick-action-btn {
-    width: 36px;
-    height: 36px;
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
     font-size: 1rem;
+  }
+
+  .action-btn {
+    min-height: 40px;
   }
 
   .admin-header {
@@ -526,9 +556,11 @@
   }
 
   .quick-action-btn {
-    width: 32px;
-    height: 32px;
-    font-size: 0.9rem;
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
+    font-size: 0.95rem;
   }
 
   .page-title {

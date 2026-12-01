@@ -4,15 +4,15 @@
     <div class="contact-popup" :class="{ 'popup-visible': showContactPopup }">
       <div class="popup-content">
         <div class="popup-header">
-          <div class="contact-icon">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+          <div class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
               <path
                 d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"
               />
             </svg>
           </div>
           <h4>Contact Us</h4>
-          <button class="close-btn" @click="closeContactPopup">×</button>
+          <button type="button" class="close-btn" @click="closeContactPopup" aria-label="Close contact form">×</button>
         </div>
         
         <!-- Contact Form or Success Message -->
@@ -95,11 +95,14 @@
 
     <!-- Contact Toggle Button -->
     <button
+      type="button"
       class="contact-toggle-btn"
       @click="toggleContactPopup"
       :class="{ active: showContactPopup }"
+      :aria-expanded="showContactPopup"
+      aria-label="Toggle contact form"
     >
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
         <path
           d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"
         />
@@ -412,11 +415,18 @@ export default {
   font-family: inherit;
 }
 
-.form-input:focus,
-.form-textarea:focus {
+.form-input:focus:not(:focus-visible),
+.form-textarea:focus:not(:focus-visible) {
   outline: none;
   border-color: #007aff;
   box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.1);
+}
+
+.form-input:focus-visible,
+.form-textarea:focus-visible {
+  outline: 3px solid #0071e3;
+  outline-offset: 2px;
+  border-color: #007aff;
 }
 
 .form-input.error,
@@ -562,8 +572,8 @@ export default {
 
   .contact-toggle-btn {
     right: 10px;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     font-size: 1rem;
   }
 
